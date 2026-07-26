@@ -42,7 +42,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   font-family:var(--font-body);
-  background:var(--cream);
+  background:transparent;
   color:var(--ink);
   line-height:1.5;
   overflow-x:hidden;
@@ -93,6 +93,14 @@ input{font-family:inherit;}
 .btn-text{color:var(--ink-soft);font-weight:600;font-size:0.9rem;text-decoration:underline;}
 .btn-block{width:100%;}
 .btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* ============ Ambient scroll background ============ */
+#page-bg{
+  position:fixed;inset:0;z-index:-1;
+  background-color:rgb(255,255,255);
+  transition:background-color 0.15s ease;
+}
+.bg-waypoint{grid-column:1/-1;height:0;margin:0;padding:0;}
 
 /* ============ Header ============ */
 .site-header{
@@ -257,6 +265,11 @@ section{max-width:1180px;margin:0 auto;padding:72px 24px;}
 .catalog-controls{
   display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
   margin-bottom:8px;
+  position:sticky;top:66px;z-index:30;
+  background:var(--cream);
+  padding:14px 16px;
+  border-radius:var(--radius-md);
+  box-shadow:0 6px 14px rgba(33,50,58,0.08);
 }
 .search-box{
   display:flex;align-items:center;gap:8px;
@@ -479,9 +492,7 @@ section{max-width:1180px;margin:0 auto;padding:72px 24px;}
 .cat-about-1{top:-10px;right:2%;width:135px;--cat-rot:-7deg;animation-delay:0.3s;}
 
 /* Extra scattered cats (several of them spin with scroll, see .cat-spin) */
-.cat-hero-1{top:14px;left:10px;width:110px;--cat-rot:-8deg;animation-delay:1.1s;z-index:2;}
 .cat-catalog-3{bottom:-18px;right:8%;width:118px;--cat-rot:6deg;animation-delay:0.7s;}
-.cat-reviews-2{bottom:-16px;left:4%;width:120px;--cat-rot:9deg;animation-delay:1.6s;}
 .cat-shipping-2{bottom:-20px;right:6%;width:112px;--cat-rot:-10deg;animation-delay:0.4s;}
 .cat-about-2{bottom:-14px;left:2%;width:116px;--cat-rot:7deg;animation-delay:1.2s;}
 .cat-footer-1{top:-24px;left:8%;width:110px;--cat-rot:-6deg;animation-delay:0.8s;}
@@ -503,7 +514,24 @@ section{max-width:1180px;margin:0 auto;padding:72px 24px;}
   .cat-shipping-1{top:-16px;left:4%;}
   .cat-about-1{top:-4px;right:2%;}
 }
-.reviews-section{background:var(--cream-2);border-radius:var(--radius-lg);max-width:1180px;}
+.reviews-section{border-radius:var(--radius-lg);max-width:1180px;}
+
+.reviews-photos{
+  display:flex;justify-content:center;gap:32px;flex-wrap:wrap;
+  margin:0 0 40px;
+}
+.reviews-photo{
+  width:170px;padding:8px 8px 16px;background:#fff;border-radius:4px;
+  box-shadow:var(--shadow-card);position:relative;
+}
+.reviews-photo:nth-child(1){transform:rotate(-5deg);}
+.reviews-photo:nth-child(2){transform:rotate(4deg);}
+.reviews-photo::before{
+  content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:56px;height:20px;background:rgba(210,162,76,0.85);box-shadow:var(--shadow-tape);
+}
+.reviews-photo img{width:100%;border-radius:2px;display:block;object-fit:cover;aspect-ratio:1/1;}
+
 .reviews-track{
   display:grid;grid-template-columns:repeat(auto-fit, minmax(240px,1fr));gap:20px;
 }
@@ -557,6 +585,33 @@ section{max-width:1180px;margin:0 auto;padding:72px 24px;}
   .about-photo{max-width:220px;}
 }
 
+/* ============ Regalo perfecto ============ */
+.gift-section{text-align:left;}
+.gift-inner{
+  max-width:920px;margin:0 auto;position:relative;
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;
+}
+.gift-photo{
+  width:100%;max-width:300px;margin:0;padding:10px 10px 18px;background:#fff;
+  border-radius:4px;box-shadow:var(--shadow-card);transform:rotate(3deg);
+  position:relative;justify-self:center;order:2;
+}
+.gift-photo::before{
+  content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:64px;height:22px;background:rgba(210,162,76,0.85);box-shadow:var(--shadow-tape);
+}
+.gift-photo img{width:100%;border-radius:2px;display:block;}
+.gift-text{order:1;}
+.gift-section h2{font-size:2.2rem;margin-bottom:16px;}
+.gift-inner p{color:var(--ink-soft);margin-bottom:26px;font-size:1.02rem;}
+
+@media (max-width: 780px){
+  .gift-inner{grid-template-columns:1fr;text-align:center;}
+  .gift-photo{max-width:220px;order:1;}
+  .gift-text{order:2;}
+  .gift-text .eyebrow{display:none;}
+}
+
 /* ============ Footer ============ */
 .site-footer{background:var(--teal-deep-dark);color:rgba(255,255,255,0.85);margin-top:40px;}
 .footer-inner{
@@ -572,9 +627,12 @@ section{max-width:1180px;margin:0 auto;padding:72px 24px;}
 .footer-note{color:rgba(255,255,255,0.55);font-size:0.8rem;}
 .footer-cargo-logo{width:140px;background:#fff;border-radius:8px;padding:10px;}
 .footer-bottom{
-  text-align:center;padding:18px;font-size:0.78rem;color:rgba(255,255,255,0.5);
+  text-align:center;padding:18px 18px 4px;font-size:0.78rem;color:rgba(255,255,255,0.5);
   border-top:1px solid rgba(255,255,255,0.12);
 }
+.footer-credit{text-align:center;padding:0 18px 18px;font-size:0.78rem;}
+.footer-credit a{color:#fff;font-weight:600;}
+.footer-credit a:hover{text-decoration:underline;}
 
 /* ============ Cart drawer ============ */
 .cart-overlay{
@@ -714,15 +772,26 @@ section{max-width:1180px;margin:0 auto;padding:72px 24px;}
   section{padding:56px 18px;}
   .prep-tip{font-size:0.78rem;text-align:left;}
 
-  /* Sticky, horizontally-scrolling category bar so you can jump between
-     categories without scrolling back up to the top of the catalog */
+  /* Full-bleed category bar so you can jump between categories without
+     scrolling back up. flex-wrap stays "wrap" so the search row and the
+     pills row each get their own full-width line (nowrap was squashing
+     the pills row down to nothing). */
   .catalog-controls{
-    position:sticky;top:66px;z-index:30;
-    background:var(--cream);margin:0 -18px 8px;padding:10px 18px;
-    box-shadow:0 4px 10px rgba(33,50,58,0.06);
-    flex-wrap:nowrap;
+    margin:0 -18px 8px;padding:10px 18px;border-radius:0;
+    flex-wrap:wrap;
   }
-  .search-box{min-width:0;max-width:none;flex:0 0 auto;width:100%;order:1;}
+  .search-box{
+    order:1;flex-shrink:0;
+    width:44px;height:44px;min-width:0;max-width:none;padding:0;
+    justify-content:center;overflow:hidden;border-radius:50%;
+    transition:width .25s ease, padding .25s ease, border-radius .25s ease;
+  }
+  .search-box.expanded{
+    width:100%;padding:10px 18px;justify-content:flex-start;border-radius:999px;
+  }
+  .search-icon-btn{background:none;border:none;padding:0;margin:0;display:flex;cursor:pointer;color:var(--ink-soft);}
+  .search-box input{width:0;opacity:0;transition:opacity .2s ease;}
+  .search-box.expanded input{width:100%;opacity:1;margin-left:8px;}
   .filter-pills{
     order:2;flex-wrap:nowrap;overflow-x:auto;width:100%;
     -webkit-overflow-scrolling:touch;padding-bottom:2px;

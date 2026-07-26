@@ -13,6 +13,9 @@
 </head>
 <body>
 
+<div id="page-bg" aria-hidden="true"></div>
+<div class="bg-waypoint" data-bg-color="255,255,255" aria-hidden="true"></div>
+
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="top">
   <div class="header-inner">
@@ -25,6 +28,7 @@
       <a href="#catalogo">Catálogo</a>
       <a href="#resenas">Reseñas</a>
       <a href="#envios">Envíos</a>
+      <a href="#regalo">Regalos</a>
       <a href="#nosotros">Nosotros</a>
     </nav>
 
@@ -45,7 +49,6 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <img class="page-cat cat-hero-1 cat-spin gato-spin" src="assets/deco/gato-deco-1.png" alt="">
   <div class="hero-tape hero-tape-1"></div>
   <div class="hero-tape hero-tape-2"></div>
   <div class="hero-grid">
@@ -97,8 +100,10 @@
   </div>
 
   <div class="catalog-controls">
-    <div class="search-box">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <div class="search-box" id="searchBox">
+      <button type="button" class="search-icon-btn" id="searchToggle" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
       <input type="text" id="searchInput" placeholder="Buscar por nombre o SKU…" aria-label="Buscar productos">
     </div>
     <div class="filter-pills" id="filterPills">
@@ -121,12 +126,17 @@
 <!-- ============ RESEÑAS ============ -->
 <section class="reviews-section" id="resenas">
   <img class="page-cat cat-reviews-1 cat-spin gato-spin" id="gaCat" src="assets/deco/gato-deco-1.png" alt="">
-  <img class="page-cat cat-reviews-2 cat-spin gato-spin" src="assets/deco/gato-deco-1.png" alt="">
   <div class="section-head">
     <p class="eyebrow">lo que dicen</p>
     <h2>Reseñas de nuestra comunidad</h2>
     <p class="section-sub">Clientes reales, pedidos reales. <span class="reviews-note">(Espacio de reseñas de ejemplo — Nalu's las reemplazará por las definitivas.)</span></p>
   </div>
+
+  <div class="reviews-photos">
+    <div class="reviews-photo"><img src="assets/reviews/cliente-1.webp" alt="Pedido armado para un cliente de Nalu's Korean Food"></div>
+    <div class="reviews-photo"><img src="assets/reviews/cliente-2.webp" alt="Clientas felices con su pedido de Nalu's Korean Food"></div>
+  </div>
+
   <div class="reviews-track" id="reviewsTrack"></div>
 </section>
 
@@ -156,12 +166,25 @@
   </div>
 </section>
 
+<!-- ============ REGALO PERFECTO ============ -->
+<section class="gift-section" id="regalo">
+  <div class="gift-inner">
+    <div class="gift-photo"><img src="assets/reviews/regalo-perfecto.webp" alt="Canasta de snacks coreanos armada como regalo"></div>
+    <div class="gift-text">
+      <p class="eyebrow">para sorprender</p>
+      <h2>El regalo perfecto</h2>
+      <p>Armamos canastas con ramen, dulces y snacks coreanos para regalar en cumpleaños, aniversarios o "solo porque sí". Contanos el gusto de esa persona por Instagram y te ayudamos a armar la combinación ideal.</p>
+      <a href="https://www.instagram.com/nalus.korean.food.gt/" target="_blank" rel="noopener" class="btn btn-primary">Armar una canasta de regalo</a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ NOSOTROS ============ -->
 <section class="about-section" id="nosotros">
   <img class="page-cat cat-about-1" src="assets/deco/gato-deco-5.png" alt="">
   <img class="page-cat cat-about-2 cat-spin gato-spin" src="assets/deco/gato-deco-1.png" alt="">
   <div class="about-inner">
-    <div class="about-photo"><img src="assets/deco/ramen-story.gif" alt=""></div>
+    <div class="about-photo"><img src="assets/deco/coreano-3.gif" alt=""></div>
     <div class="about-text">
       <p class="eyebrow">nuestra historia</p>
       <h2>Sobre Nalu's Korean Food</h2>
@@ -185,6 +208,7 @@
       <a href="#catalogo">Catálogo</a>
       <a href="#resenas">Reseñas</a>
       <a href="#envios">Envíos</a>
+      <a href="#regalo">Regalos</a>
       <a href="#nosotros">Nosotros</a>
     </div>
     <div class="footer-col">
@@ -198,6 +222,7 @@
     </div>
   </div>
   <p class="footer-bottom">감사합니다 · gracias por visitarnos · Hecho con cariño para Nalu's Korean Food · © <span id="year"></span></p>
+  <p class="footer-credit"><a href="https://madco-py.github.io/MADWEB/" target="_blank" rel="noopener">Página web elaborada por: MAD-Company © 2026</a></p>
 </footer>
 
 <!-- ============ CART DRAWER ============ -->
@@ -233,5 +258,6 @@
 <script src="js/products-data.js"></script>
 <script src="js/reviews-data.js"></script>
 <script src="js/app.js"></script>
+<script src="js/page-morph.js"></script>
 </body>
 </html>

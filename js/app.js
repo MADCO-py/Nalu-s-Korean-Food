@@ -14,9 +14,21 @@ const CONFIG = {
 
 // Small illustrations used on the category divider headers in the grouped catalog view
 const CATEGORY_ILLUSTRATIONS = {
-  FIDEO: "assets/deco/ramen-anime-crop.webp",
-  DULCE: "assets/deco/dulce-anime.gif",
+  FIDEO: "assets/deco/coreano-1.gif",
+  DULCE: "assets/deco/coreano-2.gif",
 };
+
+// Ambient page-background colors for the scroll "mood" effect (see page-morph.js)
+// Softened / pastel versions so the shift is noticeable but gentle, not jarring.
+const CATEGORY_BG_COLORS = {
+  FIDEO: "255,255,255",
+  TTEOKBOKKI: "146,119,149",
+  DULCE: "253,220,223",
+  POSTRE: "242,229,207",
+  SNACKS: "223,154,116",
+  BEBIDA: "157,220,220",
+};
+const SPICY_BG_COLOR = "118,115,109";
 
 // Fixed display order for grouped ("Todo") catalog view
 const CATEGORY_ORDER = ["FIDEO", "TTEOKBOKKI", "DULCE", "POSTRE", "SNACKS", "BEBIDA"];
@@ -236,18 +248,33 @@ function renderGrid() {
 
   const grouped = activeCategory === "ALL" && searchTerm.trim() === "";
 
+  // In-stock items first, "preguntar disponibilidad" (out of stock) items last —
+  // within each section/category, not a global reshuffle.
+  const byStock = (a, b) => (a.stock === 0 ? 1 : 0) - (b.stock === 0 ? 1 : 0);
+
   if (!grouped) {
-    filtered.forEach((p) => {
-      productGrid.appendChild(renderCard(p));
-    });
+    filtered
+      .slice()
+      .sort(byStock)
+      .forEach((p) => {
+        productGrid.appendChild(renderCard(p));
+      });
     return;
   }
 
   CATEGORY_ORDER.forEach((cat) => {
-    const items = filtered.filter((p) => p.category === cat);
+    const items = filtered.filter((p) => p.category === cat).sort(byStock);
     if (items.length === 0) return;
     productGrid.appendChild(renderCategoryDivider(cat));
+    let spicyMarkerInserted = false;
     items.forEach((p) => {
+      if (cat === "FIDEO" && p.spicy && !spicyMarkerInserted) {
+        const marker = document.createElement("div");
+        marker.className = "bg-waypoint";
+        marker.dataset.bgColor = SPICY_BG_COLOR;
+        productGrid.appendChild(marker);
+        spicyMarkerInserted = true;
+      }
       productGrid.appendChild(renderCard(p));
     });
   });
@@ -259,6 +286,9 @@ function renderCategoryDivider(cat) {
   const hangul = CATEGORY_HANGUL[cat] || "";
   const illustration = CATEGORY_ILLUSTRATIONS[cat];
   const label = cat.charAt(0) + cat.slice(1).toLowerCase();
+  if (CATEGORY_BG_COLORS[cat]) {
+    divider.dataset.bgColor = CATEGORY_BG_COLORS[cat];
+  }
   divider.innerHTML = `
     <div class="divider-line"></div>
     <div class="category-divider-title">
@@ -501,6 +531,22 @@ searchInput.addEventListener("input", (e) => {
   searchTerm = e.target.value;
   renderGrid();
 });
+
+// On mobile the search box starts collapsed to just the icon; tapping it
+// expands the input, and it collapses again once it's empty and unfocused.
+const searchBox = document.getElementById("searchBox");
+const searchToggle = document.getElementById("searchToggle");
+if (searchBox && searchToggle) {
+  searchToggle.addEventListener("click", () => {
+    searchBox.classList.add("expanded");
+    searchInput.focus();
+  });
+  searchInput.addEventListener("blur", () => {
+    if (searchInput.value.trim() === "") {
+      searchBox.classList.remove("expanded");
+    }
+  });
+}
 
 // ---------- Instagram order flow ----------
 function buildOrderText() {

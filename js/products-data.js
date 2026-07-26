@@ -267,7 +267,7 @@ const PRODUCTS = [
     "tagline": null,
     "price": 8.0,
     "stock": 6,
-    "image": null,
+    "image": "assets/productos/CB25.webp",
     "spicy": false,
     "cheesy": false,
     "creamy": false
@@ -280,7 +280,7 @@ const PRODUCTS = [
     "tagline": null,
     "price": 15.0,
     "stock": 0,
-    "image": null,
+    "image": "assets/productos/CBNB.webp",
     "spicy": false,
     "cheesy": false,
     "creamy": false
@@ -319,7 +319,7 @@ const PRODUCTS = [
     "tagline": null,
     "price": 20.0,
     "stock": 5,
-    "image": null,
+    "image": "assets/productos/CCB.webp",
     "spicy": false,
     "cheesy": false,
     "creamy": false
@@ -475,7 +475,7 @@ const PRODUCTS = [
     "tagline": null,
     "price": 15.0,
     "stock": 0,
-    "image": null,
+    "image": "assets/productos/GMD.webp",
     "spicy": false,
     "cheesy": false,
     "creamy": false
@@ -488,7 +488,7 @@ const PRODUCTS = [
     "tagline": null,
     "price": 15.0,
     "stock": 0,
-    "image": null,
+    "image": "assets/productos/GMU.webp",
     "spicy": false,
     "cheesy": false,
     "creamy": false
@@ -514,7 +514,7 @@ const PRODUCTS = [
     "tagline": null,
     "price": 15.0,
     "stock": 0,
-    "image": null,
+    "image": "assets/productos/HA.webp",
     "spicy": false,
     "cheesy": false,
     "creamy": false
@@ -527,7 +527,7 @@ const PRODUCTS = [
     "tagline": null,
     "price": 15.0,
     "stock": 0,
-    "image": null,
+    "image": "assets/productos/HCC.webp",
     "spicy": false,
     "cheesy": false,
     "creamy": true
@@ -540,7 +540,7 @@ const PRODUCTS = [
     "tagline": null,
     "price": 15.0,
     "stock": 0,
-    "image": null,
+    "image": "assets/productos/HM.webp",
     "spicy": false,
     "cheesy": false,
     "creamy": false

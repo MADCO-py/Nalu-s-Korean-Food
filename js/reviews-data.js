@@ -22,8 +22,8 @@ const REVIEWS = [
     rating: 4,
   },
   {
-    name: "Camila L.",
-    text: "Pedí una canasta para regalo y quedó hermosa. Recomendadísimo para sorprender a alguien.",
+    name: "María Reyes",
+    text: "El emprendimiento de Nalu me encanta porque tiene una gran variedad de productos que no se pueden encontrar en otro lugar fácilmente, como dulces, sopas o snacks, además es buenísimo que tenga servicio a toda Guate, ¡lo cual le da un plus enorme! Todo eso lo convierte en mi emprendimiento favorito, pero su asesoría es aún más excelente y te hace querer seguir comprando con ella, es súper confiable y te asegura un servicio chulo.",
     rating: 5,
   },
 ];
