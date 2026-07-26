@@ -501,7 +501,7 @@ const PRODUCTS = [
     "tagline": null,
     "price": 25.0,
     "stock": 0,
-    "image": null,
+    "image": "assets/productos/GRV.webp",
     "spicy": false,
     "cheesy": false,
     "creamy": false
@@ -553,7 +553,7 @@ const PRODUCTS = [
     "tagline": null,
     "price": 25.0,
     "stock": 1,
-    "image": null,
+    "image": "assets/productos/JJV.webp",
     "spicy": false,
     "cheesy": false,
     "creamy": false
@@ -586,7 +586,7 @@ const PRODUCTS = [
   },
   {
     "id": "leche-de-banano-yonsei-lby",
-    "name": "Leche de Banano Yonsei",
+    "name": "Leche de Banano Binggrae",
     "category": "BEBIDA",
     "sku": "LBY",
     "tagline": null,
